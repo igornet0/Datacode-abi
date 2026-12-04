@@ -68,6 +68,9 @@ pub struct AbiPluginHooksDescriptor {
     pub opaque_display: *const c_char,
     pub dataset_len: *const c_char,
     pub opaque_binop: *const c_char,
+    /// Export called on run teardown (program end or error). ABI **1.14+**.
+    /// Must be idempotent and must not depend on a live VM context.
+    pub cleanup: *const c_char,
 }
 
 /// Describes methods on a [`PluginOpaque`] `tag` (documentation / future dispatch). ABI **1.5+**.

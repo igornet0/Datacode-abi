@@ -8,4 +8,12 @@ pub enum DatacodeError {
     TypeError = 1,
     RuntimeError = 2,
     Panic = 3,
+    /// Invalid argument value (`ValueError:` in DataCode). ABI **1.15+**.
+    ValueError = 4,
+    /// I/O or browser/network failure (`IOError:`). ABI **1.15+**.
+    IOError = 5,
+    /// Missing key / attribute (`KeyError:`). ABI **1.15+**.
+    KeyError = 6,
+    /// Denied by the host policy (`PermissionError:`). ABI **1.15+**.
+    PermissionError = 7,
 }

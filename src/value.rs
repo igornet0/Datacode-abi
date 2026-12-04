@@ -50,4 +50,11 @@ pub enum Value {
         secs: i64,
         nanos: i32,
     },
+    /// UTF-8 JSON text (ABI **1.11+**). The VM parses it into a native value
+    /// (objects/arrays/strings/numbers/booleans/null) immediately after the call.
+    ///
+    /// Use this when a native module must return composite values (dicts, nested
+    /// arrays) and cannot obtain a VM object handle. The pointer must stay valid
+    /// until the native returns; the VM does not free it.
+    Json(*const c_char),
 }
